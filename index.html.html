@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DANA 親子藝術天地</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#F9F6F1;--surface:#FFFFFF;--surface2:#F3EFE8;
+  --border:#E8E0D0;--border2:#D8CFC0;
+  --ink:#2E2416;--mid:#7A6E60;--light:#B0A898;
+  --accent:#7DAA8A;--accent-light:#EBF3EE;
+  --accent2:#C4855A;--accent2-light:#F5EBE2;
+  --tag-bg:#EEE8DC;--tag-text:#6A5E50;
+}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+
+/* ── NAV ── */
+nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2.5rem;display:flex;align-items:center;justify-content:space-between;height:62px;position:sticky;top:0;z-index:200;}
+.brand{display:flex;flex-direction:column;gap:1px;cursor:pointer;}
+.brand-en{font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;color:var(--ink);letter-spacing:0.04em;}
+.brand-zh{font-size:0.6rem;color:var(--light);letter-spacing:0.18em;}
+.nav-links{display:flex;gap:1.6rem;align-items:center;}
+.nav-links a{font-size:0.8rem;color:var(--mid);text-decoration:none;cursor:pointer;letter-spacing:0.06em;transition:color 0.2s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-social{display:flex;gap:0.4rem;}
+.social-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.75rem;font-weight:700;text-decoration:none;transition:all 0.2s;color:var(--mid);}
+.social-btn.line{border-color:#06C755;color:#06C755;}
+.social-btn.line:hover{background:#06C755;color:#fff;}
+.social-btn.ig{border-color:#E1306C;color:#E1306C;}
+.social-btn.ig:hover{background:#E1306C;color:#fff;}
+.cart-btn{display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:none;border-radius:6px;padding:8px 16px;font-size:0.8rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:0.06em;transition:background 0.2s;}
+.cart-btn:hover{background:#4A3828;}
+.cart-count{background:var(--accent2);color:#fff;border-radius:50%;width:18px;height:18px;font-size:0.62rem;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+/* ── PAGES ── */
+.page{display:none;}.page.active{display:block;}
+
+/* ── HOME ── */
+.hero{padding:5rem 2.5rem 4rem;max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.hero-eyebrow{font-size:0.68rem;letter-spacing:0.22em;color:var(--accent);font-weight:500;margin-bottom:1rem;text-transform:uppercase;}
+.hero-title{font-family:'Playfair Display',serif;font-size:2.6rem;line-height:1.3;color:var(--ink);margin-bottom:1rem;}
+.hero-title em{font-style:italic;color:var(--accent2);}
+.hero-body{font-size:0.85rem;color:var(--mid);line-height:2;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:0.8rem;flex-wrap:wrap;}
+.btn-dark{background:var(--ink);color:#fff;border:none;padding:12px 28px;border-radius:6px;font-size:0.82rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:0.06em;transition:background 0.2s;}
+.btn-dark:hover{background:#4A3828;}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--border2);padding:11px 24px;border-radius:6px;font-size:0.82rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;letter-spacing:0.06em;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--ink);background:var(--surface2);}
+.hero-right{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.mini-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.1rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;cursor:pointer;transition:all 0.2s;}
+.mini-card:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-2px);}
+.mc-emoji{font-size:1.8rem;}
+.mc-name{font-size:0.72rem;color:var(--mid);font-weight:500;text-align:center;}
+.mini-card.span2{grid-column:span 2;}
+.badge{display:inline-block;background:var(--tag-bg);color:var(--tag-text);font-size:0.6rem;padding:3px 10px;border-radius:4px;letter-spacing:0.08em;font-weight:500;}
+.badge.green{background:var(--accent-light);color:var(--accent);}
+.badge.warm{background:var(--accent2-light);color:var(--accent2);}
+
+/* ── PORTFOLIO ── */
+.portfolio-section{padding:4rem 2.5rem;max-width:960px;margin:0 auto;}
+.section-label{font-size:0.65rem;letter-spacing:0.2em;color:var(--light);text-transform:uppercase;margin-bottom:0.4rem;}
+.section-heading{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--ink);margin-bottom:0.5rem;}
+.section-sub{font-size:0.8rem;color:var(--mid);margin-bottom:2rem;line-height:1.8;}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.portfolio-item{border-radius:12px;overflow:hidden;background:var(--surface);border:1px solid var(--border);transition:all 0.2s;}
+.portfolio-item:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(46,36,22,0.1);}
+.portfolio-thumb{height:180px;display:flex;align-items:center;justify-content:center;font-size:4.5rem;position:relative;}
+.po-label{position:absolute;bottom:10px;left:10px;background:rgba(46,36,22,0.65);color:#fff;font-size:0.62rem;padding:3px 10px;border-radius:4px;letter-spacing:0.06em;}
+.portfolio-caption{padding:0.8rem 1rem;font-size:0.75rem;color:var(--mid);line-height:1.7;}
+.portfolio-caption strong{display:block;font-size:0.82rem;color:var(--ink);margin-bottom:2px;}
+.pa1{background:linear-gradient(135deg,#F5EDE2,#EDD8C0);}
+.pa2{background:linear-gradient(135deg,#EDF5F0,#C8E6D0);}
+.pa3{background:linear-gradient(135deg,#F5EEE2,#EDD8A8);}
+.pa4{background:linear-gradient(135deg,#E8EDF5,#C8D4E8);}
+.pa5{background:linear-gradient(135deg,#F5EAE8,#E8C8C0);}
+.pa6{background:linear-gradient(135deg,#EEF0F5,#D0D8E8);}
+.portfolio-note{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.4rem;font-size:0.75rem;color:var(--mid);line-height:1.9;margin-top:1.2rem;}
+
+/* ── WHY ── */
+.why-section{background:var(--surface2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3.5rem 2.5rem;}
+.why-inner{max-width:900px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.why-item{display:flex;flex-direction:column;gap:0.5rem;}
+.why-icon{width:40px;height:40px;border-radius:8px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:0.3rem;}
+.why-item h3{font-size:0.88rem;font-weight:700;color:var(--ink);}
+.why-item p{font-size:0.75rem;color:var(--mid);line-height:1.9;}
+
+/* ── CONTACT STRIP ── */
+.contact-strip{background:var(--ink);padding:3rem 2.5rem;text-align:center;}
+.contact-strip h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:#F9F6F1;margin-bottom:0.5rem;}
+.contact-strip p{font-size:0.8rem;color:#B0A898;margin-bottom:1.5rem;line-height:1.9;}
+.contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.line-btn{display:flex;align-items:center;gap:8px;background:#06C755;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:0.85rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;text-decoration:none;font-weight:600;transition:background 0.2s;}
+.line-btn:hover{background:#05A847;}
+.ig-btn{display:flex;align-items:center;gap:8px;background:#E1306C;color:#fff;border:none;padding:12px 24px;border-radius:6px;font-size:0.85rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;text-decoration:none;font-weight:600;transition:background 0.2s;}
+.ig-btn:hover{background:#C1255A;}
+
+/* ── PRODUCTS ── */
+.shop-header{padding:2.5rem 2.5rem 0;max-width:960px;margin:0 auto;}
+.shop-header h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink);}
+.shop-header p{font-size:0.8rem;color:var(--mid);margin-top:0.3rem;}
+.tabs{display:flex;gap:0.5rem;padding:1.5rem 2.5rem 0;max-width:960px;margin:0 auto;overflow-x:auto;}
+.tab{padding:7px 18px;border-radius:20px;border:1px solid var(--border);font-size:0.78rem;color:var(--mid);cursor:pointer;background:var(--surface);font-family:'Noto Sans TC',sans-serif;white-space:nowrap;transition:all 0.2s;}
+.tab.active,.tab:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.2rem;padding:1.5rem 2.5rem 4rem;max-width:960px;margin:0 auto;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.pcard:hover{border-color:var(--border2);box-shadow:0 6px 20px rgba(46,36,22,0.08);transform:translateY(-3px);}
+.pcard-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;}
+.t1{background:#F5EDE2;}.t2{background:#EDF2EE;}.t3{background:#F5EEE2;}.t4{background:#E8EDF5;}.t5{background:#EEF5EC;}
+.pcard-tag{position:absolute;top:10px;left:10px;}
+.pcard-body{padding:1rem 1.1rem 1.2rem;}
+.pcard-name{font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem;}
+.pcard-desc{font-size:0.73rem;color:var(--mid);line-height:1.8;margin-bottom:0.8rem;}
+.pcard-footer{display:flex;align-items:center;justify-content:space-between;}
+.pcard-price{font-size:0.88rem;font-weight:700;color:var(--ink);}
+.pcard-price small{font-weight:400;font-size:0.65rem;color:var(--light);}
+.pcard-btn{background:var(--surface2);color:var(--ink);border:1px solid var(--border);border-radius:5px;padding:6px 14px;font-size:0.73rem;font-family:'Noto Sans TC',sans-serif;cursor:pointer;font-weight:500;transition:all 0.2s;}
+.pcard-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+/* ── DETAIL ── */
+.detail-nav{padding:1.5rem 2.5rem 0;max-width:960px;margin:0 auto;font-size:0.78rem;color:var(--mid);cursor:pointer;display:flex;align-items:center;gap:6px;}
+.detail-nav:hover{color:var(--ink);}
+.detail-body{max-width:960px;margin:0 auto;padding:1.5rem 2.5rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;}
+.d-thumb{height:340px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:8rem;border:1px solid var(--border);}
+.d-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:0.5rem;}
+.d-desc{font-size:0.82rem;color:var(--mid);line-height:1.95;margin-bottom:1.2rem;}
+.d-price{font-size:1.3rem;font-weight:700;color:var(--ink);margin-bottom:1.3rem;}
+.d-price span{font-size:0.75rem;font-weight:400;color:var(--light);}
+.opt-group{margin-bottom:1rem;}
+.opt-label{font-size:0.7rem;letter-spacing:0.1em;font-weight:600;color:var(--mid);margin-bottom:0.5rem;text-transform:uppercase;}
+.chips{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.chip{padding:6px 16px;border-radius:5px;border:1px solid var(--border);font-size:0.78rem;color:var(--mid);cursor:pointer;background:var(--surface);font-family:'Noto Sans TC',sans-serif;transition:all 0.2s;}
+.chip.sel{background:var(--ink);color:#fff;border-color:var(--ink);}
+.qty-row{display:flex;align-items:center;gap:10px;margin-bottom:1.2rem;}
+.qty-btn{width:30px;height:30px;border-radius:5px;border:1px solid var(--border);background:var(--surface);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:all 0.2s;}
+.qty-btn:hover{border-color:var(--ink);}
+.qty-num{font-size:1rem;font-weight:700;width:28px;text-align:center;}
+.custom-label{font-size:0.7rem;letter-spacing:0.1em;font-weight:600;color:var(--mid);margin-bottom:0.5rem;text-transform:uppercase;display:block;}
+.custom-textarea{width:100%;border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'Noto Sans TC',sans-serif;font-size:0.8rem;color:var(--ink);outline:none;background:var(--surface);resize:vertical;min-height:88px;transition:border-color 0.2s;margin-bottom:1.2rem;}
+.custom-textarea:focus{border-color:var(--border2);}
+.add-btn{width:100%;padding:13px;background:var(--ink);color:#fff;border:none;border-radius:6px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background 0.2s;letter-spacing:0.06em;}
+.add-btn:hover{background:#4A3828;}
+.d-note{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:0.9rem 1.1rem;font-size:0.73rem;color:var(--mid);line-height:1.9;margin-top:0.9rem;}
+
+/* ── CART ── */
+.cart-wrap{max-width:860px;margin:0 auto;padding:2.5rem;}
+.cart-wrap h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:1.5rem;}
+.cart-empty{text-align:center;padding:4rem 2rem;color:var(--mid);}
+.cart-empty .ei{font-size:3rem;margin-bottom:1rem;}
+.cart-items{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.5rem;}
+.ci{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.9rem 1.1rem;display:flex;align-items:flex-start;gap:0.9rem;}
+.ci-em{width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-size:0.85rem;font-weight:700;color:var(--ink);}
+.ci-opt{font-size:0.72rem;color:var(--mid);margin-top:3px;line-height:1.7;}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.ci-price{font-size:0.85rem;font-weight:700;color:var(--ink);}
+.ci-del{background:none;border:none;color:var(--light);cursor:pointer;font-size:0.75rem;padding:2px;}
+.ci-del:hover{color:var(--accent2);}
+.oform{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.2rem;}
+.oform h3{font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:1rem;}
+.field{margin-bottom:0.85rem;}
+.field label{display:block;font-size:0.68rem;font-weight:600;color:var(--mid);margin-bottom:0.35rem;letter-spacing:0.1em;text-transform:uppercase;}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-family:'Noto Sans TC',sans-serif;font-size:0.82rem;color:var(--ink);outline:none;background:var(--surface);transition:border-color 0.2s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--border2);}
+.field textarea{resize:vertical;min-height:65px;}
+.field-2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.total-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.4rem;margin-bottom:0.8rem;}
+.tr{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--mid);margin-bottom:0.35rem;}
+.tr-main{display:flex;justify-content:space-between;font-size:1rem;font-weight:700;color:var(--ink);margin-top:0.6rem;padding-top:0.6rem;border-top:1px solid var(--border);}
+.checkout-btn{width:100%;padding:14px;background:var(--ink);color:#fff;border:none;border-radius:6px;font-size:0.9rem;font-weight:700;cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background 0.2s;letter-spacing:0.08em;}
+.checkout-btn:hover{background:#4A3828;}
+
+/* ── PAYMENT ── */
+.payment-wrap{max-width:720px;margin:0 auto;padding:2.5rem;}
+.payment-wrap h2{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--ink);margin-bottom:0.4rem;}
+.payment-wrap .sub{font-size:0.8rem;color:var(--mid);margin-bottom:2rem;line-height:1.8;}
+.pay-methods-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.pay-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.3rem 1.4rem;}
+.pay-card.full{grid-column:span 2;}
+.pay-card-header{display:flex;align-items:center;gap:10px;margin-bottom:0.9rem;}
+.pay-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;}
+.pi-green{background:#E6F9EE;}
+.pi-blue{background:#E8EDF5;}
+.pi-orange{background:#FFF3E8;}
+.pi-warm{background:var(--accent2-light);}
+.pay-card-header h3{font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:1px;}
+.pay-card-header span{font-size:0.68rem;color:var(--mid);}
+.pay-detail{font-size:0.78rem;color:var(--mid);line-height:2.1;}
+.pay-detail strong{color:var(--ink);}
+.pay-copy{display:inline-flex;align-items:center;gap:5px;margin-top:0.6rem;background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:5px 12px;font-size:0.72rem;color:var(--ink);cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:all 0.2s;}
+.pay-copy:hover{background:var(--border);}
+.pay-notice{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.4rem;margin-bottom:1.5rem;}
+.pay-notice h4{font-size:0.85rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;}
+.pay-notice ul{padding-left:1.2rem;}
+.pay-notice li{font-size:0.78rem;color:var(--mid);line-height:2.2;}
+/* deposit banner */
+.deposit-banner{background:var(--ink);color:#F9F6F1;border-radius:10px;padding:1rem 1.4rem;display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+.deposit-banner .db-icon{font-size:1.4rem;flex-shrink:0;}
+.deposit-banner p{font-size:0.8rem;line-height:1.8;}
+.deposit-banner strong{color:#E8C87A;}
+
+/* ── SUCCESS ── */
+.success-pg{max-width:480px;margin:0 auto;padding:5rem 2rem;text-align:center;}
+.success-pg .si{font-size:3rem;margin-bottom:1rem;}
+.success-pg h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink);margin-bottom:0.6rem;}
+.success-pg p{font-size:0.82rem;color:var(--mid);line-height:2;margin-bottom:1.5rem;}
+.order-ref{display:inline-block;background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:8px 20px;font-size:0.8rem;font-weight:700;color:var(--ink);margin-bottom:1.5rem;letter-spacing:0.08em;}
+.success-next{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.5rem;margin-bottom:1.5rem;text-align:left;}
+.success-next h4{font-size:0.85rem;font-weight:700;color:var(--ink);margin-bottom:0.5rem;}
+.success-next ol{padding-left:1.2rem;}
+.success-next li{font-size:0.78rem;color:var(--mid);line-height:2.2;}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:2.5rem;text-align:center;}
+.footer-brand{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;color:#F9F6F1;margin-bottom:0.6rem;}
+.footer-social{display:flex;gap:0.7rem;justify-content:center;margin-bottom:1rem;}
+.footer-social a{width:34px;height:34px;border-radius:6px;border:1px solid rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.6);transition:all 0.2s;}
+.footer-social a:hover{background:rgba(255,255,255,0.1);color:#fff;}
+footer p{font-size:0.72rem;color:#7A6E60;letter-spacing:0.08em;}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--ink);color:#fff;padding:9px 22px;border-radius:6px;font-size:0.78rem;opacity:0;transition:all 0.3s;z-index:999;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:640px){
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem 2.5rem;}
+  .hero-right{display:none;}
+  .portfolio-grid{grid-template-columns:1fr 1fr;}
+  .detail-body{grid-template-columns:1fr;padding:1.2rem 1.5rem 3rem;}
+  .d-thumb{height:220px;font-size:5rem;}
+  .field-2,.pay-methods-grid{grid-template-columns:1fr;}
+  .pay-card.full{grid-column:span 1;}
+  .why-grid{grid-template-columns:1fr;}
+  .products-grid,.shop-header,.tabs,.cart-wrap,.portfolio-section,.payment-wrap{padding-left:1.5rem;padding-right:1.5rem;}
+  nav{padding:0 1.2rem;}
+  .nav-links{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ NAV ════ -->
+<nav>
+  <div class="brand" onclick="go('home')">
+    <div class="brand-en">DANA</div>
+    <div class="brand-zh">親子藝術天地</div>
+  </div>
+  <div class="nav-links">
+    <a onclick="go('home')">首頁</a>
+    <a onclick="go('products')">商品</a>
+    <a onclick="go('payment')">付款方式</a>
+    <a onclick="go('cart')">我的訂單</a>
+    <div class="nav-social">
+      <!-- ✏️ 將 @dana_art 換成你的 LINE 官方帳號 ID -->
+      <a class="social-btn line" href="https://line.me/ti/p/@dana_art" target="_blank">L</a>
+      <!-- ✏️ 將 dana_art_studio 換成你的 Instagram 帳號 -->
+      <a class="social-btn ig" href="https://instagram.com/dana_art_studio" target="_blank">ig</a>
+    </div>
+  </div>
+  <button class="cart-btn" onclick="go('cart')">
+    🛒 購物車 <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- ════ HOME ════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">手作溫度 · 親子共創</div>
+      <h1 class="hero-title">讓每個孩子的笑容<br>成為<em>獨一無二的藝術</em></h1>
+      <p class="hero-body">似顏繪、客製春聯、紅包、明信片<br>還有讓親子一起探索世界的五感課程</p>
+      <div class="hero-btns">
+        <button class="btn-dark" onclick="go('products')">探索商品</button>
+        <button class="btn-ghost" onclick="goTab('course')">了解課程</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mini-card" onclick="goTab('portrait')"><div class="mc-emoji">🎨</div><div class="mc-name">似顏繪</div></div>
+      <div class="mini-card" onclick="goTab('newyear')"><div class="mc-emoji">🏮</div><div class="mc-name">客製春聯</div></div>
+      <div class="mini-card" onclick="goTab('newyear')"><div class="mc-emoji">🧧</div><div class="mc-name">客製紅包</div></div>
+      <div class="mini-card" onclick="goTab('card')"><div class="mc-emoji">💌</div><div class="mc-name">客製明信片</div></div>
+      <div class="mini-card span2" onclick="goTab('course')"><div class="mc-emoji">👨‍👧</div><div class="mc-name">親子五感課程</div></div>
+    </div>
+  </div>
+
+  <!-- 作品欣賞 -->
+  <div class="portfolio-section">
+    <div class="section-label">Portfolio</div>
+    <div class="section-heading">作品欣賞</div>
+    <div class="section-sub">每一件都是獨一無二的溫暖手作，以下為部分作品展示。</div>
+    <div class="portfolio-grid">
+      <!--
+        ✏️ 換成真實作品照片：
+        把 <div class="portfolio-thumb pa1">🎨...</div>
+        換成：
+        <div class="portfolio-thumb" style="padding:0;position:relative;">
+          <img src="作品1.jpg" style="width:100%;height:180px;object-fit:cover;">
+          <span class="po-label">似顏繪</span>
+        </div>
+      -->
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa1">🎨<span class="po-label">似顏繪</span></div>
+        <div class="portfolio-caption"><strong>親子三人像</strong>水彩插畫風・A4</div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa2">🏮<span class="po-label">客製春聯</span></div>
+        <div class="portfolio-caption"><strong>新年限定春聯</strong>客製文字・中幅</div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa3">🧧<span class="po-label">客製紅包</span></div>
+        <div class="portfolio-caption"><strong>生肖主題紅包</strong>花卉圖案・12入</div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa4">💌<span class="po-label">客製明信片</span></div>
+        <div class="portfolio-caption"><strong>旅遊紀念明信片</strong>風景插畫風</div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa5">👨‍👩‍👧<span class="po-label">親子課程</span></div>
+        <div class="portfolio-caption"><strong>五感自然探索課</strong>4–6 歲親子共創</div>
+      </div>
+      <div class="portfolio-item">
+        <div class="portfolio-thumb pa6">🎨<span class="po-label">似顏繪</span></div>
+        <div class="portfolio-caption"><strong>寶寶滿月紀念像</strong>韓系Q版・A5</div>
+      </div>
+    </div>
+    <div class="portfolio-note">
+      📸 目前為示意版面。要換成真實照片，請將圖片放在同一資料夾，並參考上方 HTML 註解替換。
+    </div>
+  </div>
+
+  <!-- 為什麼選我們 -->
+  <div class="why-section">
+    <div class="why-inner">
+      <div class="section-label">Why DANA</div>
+      <div class="section-heading">為什麼選擇我們</div>
+      <div class="why-grid">
+        <div class="why-item"><div class="why-icon">✏️</div><h3>全手工繪製</h3><p>每件作品親手完成，絕無量產，帶著溫度與心意。</p></div>
+        <div class="why-item"><div class="why-icon">💬</div><h3>24 小時確認需求</h3><p>下單後我們主動聯繫，貼心溝通每個細節。</p></div>
+        <div class="why-item"><div class="why-icon">🌱</div><h3>啟發兒童感知力</h3><p>課程以五感為核心，讓孩子在快樂中探索創作。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 聯繫 -->
+  <div class="contact-strip">
+    <h2>有任何問題，歡迎聯繫我們</h2>
+    <p>不確定要選什麼？想先詢問價格？<br>直接在 LINE 或 IG 傳訊息給我們，24 小時內回覆。</p>
+    <div class="contact-btns">
+      <a class="line-btn" href="https://line.me/ti/p/@dana_art" target="_blank">LINE 聯繫我們</a>
+      <a class="ig-btn" href="https://instagram.com/dana_art_studio" target="_blank">Instagram 追蹤我們</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">DANA 親子藝術天地</div>
+    <div class="footer-social">
+      <a href="https://line.me/ti/p/@dana_art" target="_blank">L</a>
+      <a href="https://instagram.com/dana_art_studio" target="_blank">ig</a>
+    </div>
+    <p>© 2025 DANA Art Studio · 台中市 · 用愛與藝術，陪伴每個家庭成長</p>
+  </footer>
+</div>
+
+<!-- ════ PRODUCTS ════ -->
+<div class="page" id="page-products">
+  <div class="shop-header">
+    <h2>所有商品</h2>
+    <p>每一件都是為你量身打造的溫暖手作</p>
+  </div>
+  <div class="tabs">
+    <div class="tab active" id="tab-all" onclick="filterTab('all')">全部</div>
+    <div class="tab" id="tab-portrait" onclick="filterTab('portrait')">似顏繪</div>
+    <div class="tab" id="tab-newyear" onclick="filterTab('newyear')">新年系列</div>
+    <div class="tab" id="tab-card" onclick="filterTab('card')">明信片</div>
+    <div class="tab" id="tab-course" onclick="filterTab('course')">親子課程</div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- ════ DETAIL ════ -->
+<div class="page" id="page-detail">
+  <div class="detail-nav" onclick="go('products')">← 返回商品列表</div>
+  <div class="detail-body" id="detailBody"></div>
+</div>
+
+<!-- ════ CART ════ -->
+<div class="page" id="page-cart">
+  <div class="cart-wrap">
+    <h2>購物車</h2>
+    <div id="cartContent"></div>
+  </div>
+</div>
+
+<!-- ════ PAYMENT ════ -->
+<div class="page" id="page-payment">
+  <div class="payment-wrap">
+    <h2>付款方式</h2>
+    <p class="sub">我們支援以下四種付款方式，請在確認訂單後 3 天內完成付款。</p>
+
+    <div class="deposit-banner">
+      <div class="db-icon">💡</div>
+      <p>所有訂單需先付 <strong>訂金 50%</strong>，確認作品後再付尾款。<br>轉帳後請截圖傳至 LINE，以利確認入帳。</p>
+    </div>
+
+    <div class="pay-methods-grid">
+
+      <!-- LINE Pay -->
+      <div class="pay-card">
+        <div class="pay-card-header">
+          <div class="pay-icon pi-green">💚</div>
+          <div><h3>LINE Pay</h3><span>即時到帳，最推薦</span></div>
+        </div>
+        <div class="pay-detail">
+          <!-- ✏️ 換成你的 LINE Pay 綁定手機號碼 -->
+          手機：<strong>0912-345-678</strong><br>
+          戶名：<strong>DANA 藝術</strong>
+          <br><button class="pay-copy" onclick="copyText('0912345678')">📋 複製號碼</button>
+        </div>
+      </div>
+
+      <!-- 街口支付 -->
+      <div class="pay-card">
+        <div class="pay-card-header">
+          <div class="pay-icon pi-orange">🧡</div>
+          <div><h3>街口支付</h3><span>掃碼即付，快速便利</span></div>
+        </div>
+        <div class="pay-detail">
+          <!-- ✏️ 換成你的街口帳號手機號碼 -->
+          手機：<strong>0912-345-678</strong><br>
+          戶名：<strong>DANA 藝術</strong>
+          <br><button class="pay-copy" onclick="copyText('0912345678')">📋 複製號碼</button>
+        </div>
+      </div>
+
+      <!-- 銀行轉帳 -->
+      <div class="pay-card">
+        <div class="pay-card-header">
+          <div class="pay-icon pi-blue">🏦</div>
+          <div><h3>銀行轉帳</h3><span>ATM / 網路銀行均可</span></div>
+        </div>
+        <div class="pay-detail">
+          <!-- ✏️ 換成你的銀行帳戶 -->
+          銀行：<strong>玉山銀行（808）</strong><br>
+          帳號：<strong>1234-567-890123</strong><br>
+          戶名：<strong>王小明</strong>
+          <br><button class="pay-copy" onclick="copyText('1234567890123')">📋 複製帳號</button>
+        </div>
+      </div>
+
+      <!-- 現金面交 -->
+      <div class="pay-card">
+        <div class="pay-card-header">
+          <div class="pay-icon pi-warm">🤝</div>
+          <div><h3>現金面交</h3><span>台中市區限定</span></div>
+        </div>
+        <div class="pay-detail">
+          台中市各區可安排面交，<br>
+          地點由雙方約定，取貨當場付清。<br>
+          <strong>偏遠地區請先洽詢</strong>
+        </div>
+      </div>
+
+    </div><!-- end grid -->
+
+    <div class="pay-notice">
+      <h4>📋 注意事項</h4>
+      <ul>
+        <li>轉帳後請截圖傳至 LINE，確認入帳後才開始製作</li>
+        <li>如需取消訂單，請在 24 小時內告知，訂金可全額退還</li>
+        <li>作品確認後如需修改，視修改程度酌收費用</li>
+        <li>寄送運費另計，面交免運費</li>
+      </ul>
+    </div>
+
+    <div style="text-align:center;">
+      <button class="btn-dark" onclick="go('products')">前往選購</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SUCCESS ════ -->
+<div class="page" id="page-success">
+  <div class="success-pg">
+    <div class="si">🌿</div>
+    <h2>訂單送出成功</h2>
+    <div class="order-ref" id="orderRef">DANA-0000</div>
+    <p>感謝您選擇 DANA 親子藝術天地！<br>我們將在 <strong>24 小時內</strong> 透過您留下的聯絡方式確認需求。</p>
+    <div class="success-next">
+      <h4>接下來的步驟</h4>
+      <ol>
+        <li>我們會透過 LINE 或電話聯繫確認細節</li>
+        <li>確認後請完成訂金 50% 付款</li>
+        <li>付款確認後開始製作，完成時傳送預覽圖</li>
+        <li>確認作品後付清尾款，安排寄送或面交</li>
+      </ol>
+    </div>
+    <div style="display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+      <button class="btn-dark" onclick="go('payment')">查看付款方式</button>
+      <button class="btn-ghost" onclick="go('home')">回到首頁</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS=[
+  {id:1,name:'似顏繪（單人）',cat:'portrait',emoji:'🎨',thumb:'t1',price:800,tag:{text:'人氣',cls:'warm'},
+   desc:'根據照片手繪專屬插圖，捕捉獨一無二的神韻，是最有溫度的收藏與禮物。',
+   opts:[{label:'畫風',choices:['水彩插畫','線條簡約','韓系Q版']},{label:'尺寸',choices:['A5','A4']}],
+   customLabel:'描述想呈現的特色（穿著、背景、表情等）',
+   note:'📌 製作約 5–7 工作天。完成後傳送預覽圖確認後寄出。'},
+  {id:2,name:'似顏繪（雙人／親子）',cat:'portrait',emoji:'👨‍👧',thumb:'t1',price:1200,tag:{text:'熱銷',cls:'warm'},
+   desc:'雙人或親子人像，紀念最珍貴的家庭時光，適合週年、生日或節慶禮物。',
+   opts:[{label:'畫風',choices:['水彩插畫','線條簡約','韓系Q版']},{label:'尺寸',choices:['A5','A4']}],
+   customLabel:'描述想呈現的特色（穿著、背景、人物關係等）',
+   note:'📌 製作約 7–10 工作天。'},
+  {id:3,name:'客製春聯',cat:'newyear',emoji:'🏮',thumb:'t3',price:300,tag:null,
+   desc:'親筆書寫、客製文字，為家門帶來滿滿新年喜氣，每份都是限定珍藏。',
+   opts:[{label:'尺寸',choices:['小 20×60cm','中 30×90cm']},{label:'組合',choices:['一對（2張）','含橫批（3張）']}],
+   customLabel:'想要的春聯文字（若無想法可留空，由我們建議）',
+   note:'📌 製作約 3–5 工作天。'},
+  {id:4,name:'客製紅包',cat:'newyear',emoji:'🧧',thumb:'t3',price:150,tag:null,
+   desc:'手繪圖案搭配個人化文字，讓每個紅包都成為值得珍藏的小藝術品。',
+   opts:[{label:'圖案主題',choices:['Q版生肖','花卉植物','家庭人物']},{label:'數量',choices:['6入','12入','20入']}],
+   customLabel:'想加入的文字或特殊要求（孩子名字、祝福語等）',
+   note:'📌 製作約 3–5 工作天。最低訂購 6 入。'},
+  {id:5,name:'客製明信片',cat:'card',emoji:'💌',thumb:'t4',price:200,tag:null,
+   desc:'手繪插圖搭配心意文字，適合旅遊紀念、節慶賀卡或送禮，充滿無法取代的手作溫度。',
+   opts:[{label:'風格',choices:['插畫風景','人物主題','文字為主']},{label:'數量',choices:['1張','3張','5張']}],
+   customLabel:'主題說明（地點、人物或想傳達的心意）',
+   note:'📌 製作約 3–5 工作天。'},
+  {id:6,name:'親子五感課程',cat:'course',emoji:'👨‍👩‍👧',thumb:'t5',price:1200,tag:{text:'親子',cls:'green'},
+   desc:'以視、聽、觸、嗅、味覺為核心，透過藝術啟發感知力，每堂課都是珍貴的親子記憶。',
+   opts:[{label:'適合年齡',choices:['2–4 歲','4–6 歲','6 歲以上']},{label:'課程主題',choices:['自然探索','色彩與形狀','節慶創作']}],
+   customLabel:'孩子年齡與對課程的期待',
+   note:'📌 每堂約 60–90 分鐘，需提前預約。地點：台中市（確認後提供詳細地址）。'},
+];
+
+let cart=[],currentP=null,currentQty=1,currentOpts={},currentTab='all';
+
+function go(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='products') renderProducts(currentTab);
+  if(p==='cart') renderCart();
+  updateCount();
+}
+function goTab(t){currentTab=t;go('products');setTimeout(()=>filterTab(t),50);}
+function filterTab(cat){
+  currentTab=cat;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+cat).classList.add('active');
+  renderProducts(cat);
+}
+function renderProducts(cat){
+  const list=cat==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===cat);
+  document.getElementById('productsGrid').innerHTML=list.map(p=>`
+    <div class="pcard" onclick="openDetail(${p.id})">
+      <div class="pcard-thumb ${p.thumb}">
+        ${p.emoji}
+        ${p.tag?`<div class="pcard-tag"><span class="badge ${p.tag.cls}">${p.tag.text}</span></div>`:''}
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-desc">${p.desc}</div>
+        <div class="pcard-footer">
+          <div class="pcard-price">NT$ ${p.price.toLocaleString()} <small>起</small></div>
+          <button class="pcard-btn" onclick="event.stopPropagation();openDetail(${p.id})">選購</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function openDetail(id){
+  currentP=PRODUCTS.find(p=>p.id===id);
+  currentQty=1;currentOpts={};
+  currentP.opts.forEach(o=>{currentOpts[o.label]=o.choices[0];});
+  const p=currentP;
+  document.getElementById('detailBody').innerHTML=`
+    <div class="d-thumb ${p.thumb}">${p.emoji}</div>
+    <div>
+      <div style="margin-bottom:0.7rem;">${p.tag?`<span class="badge ${p.tag.cls}">${p.tag.text}</span>`:''}</div>
+      <div class="d-name">${p.name}</div>
+      <div class="d-desc">${p.desc}</div>
+      <div class="d-price">NT$ ${p.price.toLocaleString()} <span>起（依規格）</span></div>
+      ${p.opts.map(o=>`
+        <div class="opt-group">
+          <div class="opt-label">${o.label}</div>
+          <div class="chips">${o.choices.map((c,i)=>`<div class="chip${i===0?' sel':''}" onclick="pickOpt('${o.label}','${c}',this)">${c}</div>`).join('')}</div>
+        </div>`).join('')}
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:1.2rem;">
+        <span class="opt-label">數量</span>
+        <div class="qty-row" style="margin-bottom:0;">
+          <button class="qty-btn" onclick="chgQty(-1)">−</button>
+          <div class="qty-num" id="qnum">1</div>
+          <button class="qty-btn" onclick="chgQty(1)">+</button>
+        </div>
+      </div>
+      <label class="custom-label">${p.customLabel}</label>
+      <textarea class="custom-textarea" id="cnote" placeholder="請在此填寫客製需求..."></textarea>
+      <button class="add-btn" onclick="addCart()">加入購物車</button>
+      <div class="d-note">${p.note}</div>
+    </div>`;
+  go('detail');
+}
+function pickOpt(label,val,el){
+  currentOpts[label]=val;
+  el.closest('.chips').querySelectorAll('.chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function chgQty(d){currentQty=Math.max(1,currentQty+d);document.getElementById('qnum').textContent=currentQty;}
+function addCart(){
+  const note=document.getElementById('cnote').value;
+  const opts=Object.entries(currentOpts).map(([k,v])=>`${k}: ${v}`).join(' · ');
+  cart.push({uid:Date.now(),product:currentP,qty:currentQty,opts,note,total:currentP.price*currentQty});
+  updateCount();showToast('已加入購物車 ✓');go('products');
+}
+function updateCount(){document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.qty,0);}
+function renderCart(){
+  const el=document.getElementById('cartContent');
+  if(!cart.length){
+    el.innerHTML=`<div class="cart-empty"><div class="ei">🎨</div><p style="font-size:0.85rem;color:var(--mid);line-height:1.9;">購物車還是空的<br>去挑選喜歡的商品吧</p><br><button class="btn-dark" onclick="go('products')" style="margin-top:1rem;">前往選購</button></div>`;
+    return;
+  }
+  const sub=cart.reduce((s,i)=>s+i.total,0);
+  el.innerHTML=`
+    <div class="cart-items">${cart.map(item=>`
+      <div class="ci">
+        <div class="ci-em ${item.product.thumb}">${item.product.emoji}</div>
+        <div class="ci-info">
+          <div class="ci-name">${item.product.name} × ${item.qty}</div>
+          <div class="ci-opt">${item.opts}${item.note?'<br>備註：'+item.note.slice(0,50)+(item.note.length>50?'…':''):''}</div>
+        </div>
+        <div class="ci-right">
+          <div class="ci-price">NT$ ${item.total.toLocaleString()}</div>
+          <button class="ci-del" onclick="delItem(${item.uid})">移除</button>
+        </div>
+      </div>`).join('')}
+    </div>
+    <div class="oform">
+      <h3>訂購資料</h3>
+      <div class="field-2">
+        <div class="field"><label>姓名</label><input id="oname" placeholder="您的姓名"></div>
+        <div class="field"><label>聯絡電話</label><input id="ophone" placeholder="09xx-xxx-xxx"></div>
+      </div>
+      <div class="field"><label>LINE ID 或 Email</label><input id="ocontact" placeholder="方便聯繫您的方式"></div>
+      <div class="field-2">
+        <div class="field"><label>寄送方式</label><select id="oshipping"><option>宅配到府</option><option>台中市區面交</option></select></div>
+        <div class="field"><label>希望到貨時間</label><input id="odate" placeholder="例：12/25 前"></div>
+      </div>
+      <div class="field"><label>備註</label><textarea id="onote" placeholder="送禮場合、包裝需求或其他說明..."></textarea></div>
+    </div>
+    <div class="total-box">
+      <div class="tr"><span>商品小計</span><span>NT$ ${sub.toLocaleString()}</span></div>
+      <div class="tr"><span>運費</span><span>依寄送方式另計</span></div>
+      <div class="tr-main"><span>合計</span><span>NT$ ${sub.toLocaleString()} 起</span></div>
+    </div>
+    <p style="font-size:0.75rem;color:var(--mid);margin-bottom:0.8rem;line-height:1.9;">
+      送出後請至 <span style="color:var(--ink);font-weight:600;cursor:pointer;" onclick="go('payment')">付款方式頁面</span> 查看如何完成付款。
+    </p>
+    <button class="checkout-btn" onclick="checkout()">確認送出訂單</button>`;
+}
+function delItem(uid){cart=cart.filter(i=>i.uid!==uid);updateCount();renderCart();}
+function checkout(){
+  const name=document.getElementById('oname').value.trim();
+  const phone=document.getElementById('ophone').value.trim();
+  const contact=document.getElementById('ocontact').value.trim();
+  if(!name||!phone||!contact){showToast('請填寫姓名、電話及聯絡方式');return;}
+  const ref='DANA-'+Math.floor(Math.random()*9000+1000);
+  document.getElementById('orderRef').textContent=ref;
+  cart=[];updateCount();go('success');
+}
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>showToast('已複製 ✓')).catch(()=>showToast('請手動複製'));
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+renderProducts('all');
+</script>
+</body>
+</html>
